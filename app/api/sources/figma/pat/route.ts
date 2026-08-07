@@ -24,7 +24,12 @@ export async function POST(request: Request) {
   const user = await findUserByEmail(session.email);
   if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
 
-  await upsertSource(user.id, "figma", token.trim(), null, me.handle ?? me.email ?? null, null);
+  try {
+    await upsertSource(user.id, "figma", token.trim(), null, me.handle ?? me.email ?? null, null);
+  } catch (err) {
+    console.error("PAT upsertSource failed:", err);
+    return NextResponse.json({ error: "Failed to save token. Please try again." }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true, handle: me.handle ?? me.email ?? null });
 }

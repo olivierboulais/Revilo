@@ -3,16 +3,16 @@ import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
 const ALGORITHM = "aes-256-gcm";
 const KEY_HEX = process.env.TOKEN_ENCRYPTION_KEY ?? "";
 
-function getKey(): Buffer {
-  if (!KEY_HEX || KEY_HEX.length !== 64) {
-    throw new Error("TOKEN_ENCRYPTION_KEY must be set to a 64-character hex string (32 bytes)");
-  }
+function getKey(): Buffer | null {
+  if (!KEY_HEX || KEY_HEX.length !== 64) return null;
   return Buffer.from(KEY_HEX, "hex");
 }
 
 // Format: <iv_hex>:<authTag_hex>:<ciphertext_hex>
+// If TOKEN_ENCRYPTION_KEY is not set, returns plaintext unchanged (no-op).
 export function encryptToken(plaintext: string): string {
   const key = getKey();
+  if (!key) return plaintext;
   const iv = randomBytes(12); // 96-bit IV for GCM
   const cipher = createCipheriv(ALGORITHM, key, iv);
   const encrypted = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
@@ -22,6 +22,7 @@ export function encryptToken(plaintext: string): string {
 
 export function decryptToken(ciphertext: string): string {
   const key = getKey();
+  if (!key) throw new Error("TOKEN_ENCRYPTION_KEY is required to decrypt tokens");
   const parts = ciphertext.split(":");
   if (parts.length !== 3) throw new Error("Invalid encrypted token format");
   const [ivHex, authTagHex, dataHex] = parts;
