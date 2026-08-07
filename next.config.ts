@@ -4,8 +4,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@react-pdf/renderer", "canvas"],
   async redirects() {
     return [
-      { source: "/marketing.html", destination: "/", permanent: true },
       { source: "/marketing", destination: "/", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/", destination: "/marketing.html" },
     ];
   },
   async headers() {
