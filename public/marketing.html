@@ -71,19 +71,20 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 .prompt span{color:var(--ink)}
 .prompt .caret{display:inline-block;width:7px;height:14px;background:var(--lime);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.out{position:relative;border-radius:18px;padding:18px;min-height:250px;display:grid;gap:12px;align-content:start;transition:background .35s}
+.out{position:relative;border-radius:18px;padding:18px;min-height:0;display:grid;gap:12px;align-content:start;transition:background .35s}
 .out .card{border-radius:12px;padding:14px;display:grid;gap:10px;transition:all .35s}
 .out .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .out .tog{width:36px;height:20px;border-radius:99px;position:relative;flex:none;transition:all .35s}
 .out .tog::after{content:"";position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff}
 .out .btn{justify-self:start;padding:9px 16px;font-size:13px;transition:all .35s}
 .out .ttl{font-size:18px;transition:all .35s}
-/* without: drift */
-.out.off{background:#f3f0ea;color:#222}
-.out.off .ttl{font:700 20px/1.1 Georgia,serif;color:#3a2be0}
-.out.off .card{background:#fff;border:2px dashed #e5a;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.out.off .tog{background:#2fb34a}
-.out.off .btn{background:#ff5a1f;color:#fff;border-radius:4px;font-family:Georgia,serif}
+/* without: drift. Same dark frame, subtly wrong: default fonts, random blue, mixed radii */
+.out.off{background:#0c0c0c;color:var(--ink);border:1px solid var(--rule)}
+.out.off .ttl{font:600 19px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.out.off .card{background:#1b1d22;border:1px solid #30343c;border-radius:6px;padding:10px 14px}
+.out.off .row{font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#d4d7dd}
+.out.off .tog{background:#4f7cff}
+.out.off .btn{background:#4f7cff;color:#fff;border-radius:6px;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px}
 /* with: on system */
 .out.on{background:#0c0c0c;color:var(--ink);border:1px solid var(--rule)}
 .out.on .ttl{font:300 22px/1.1 "Space Grotesk",sans-serif}
@@ -351,7 +352,7 @@ footer nav a:hover{color:var(--ink)}
   var prompt="build a notification settings page";
   var pt=document.getElementById('ptext'),out=document.getElementById('out'),fl=document.getElementById('flags'),sc=document.getElementById('sc');
   var bOff=document.getElementById('bOff'),bOn=document.getElementById('bOn');
-  var BAD=["#3a2be0 not a token","new <Toggle2>","Georgia ≠ type scale","radius 4 ≠ pill"];
+  var BAD=["#4f7cff not a token","new <Toggle2>","system font ≠ type scale","radius 6 ≠ pill"];
   var OK=["color.ink","<Switch>","type.display","radius.pill"];
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var timer,auto=true,mode='off';
