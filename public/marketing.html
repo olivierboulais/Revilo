@@ -23,7 +23,7 @@
    Space Grotesk 300 display, Inter text, IBM Plex Mono for scores and /01 labels. */
 :root{color-scheme:dark;--bg:#0c0c0c;--bg2:#151515;--ink:#f4f4f2;--soft:#c9c9c6;--mute:#8a8a8a;--rule:#262626;--lime:#d9fa72;--bad:#ff7a59}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -41,16 +41,18 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* top */
-.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px;gap:16px}
-.logo{font:800 20px/1 "Archivo",sans-serif;text-decoration:none;letter-spacing:.01em}
+/* top: floating pill nav */
+.top{position:sticky;top:max(12px,env(safe-area-inset-top,0px));z-index:9;padding-inline:max(2vw,10px);margin-top:12px;pointer-events:none}
+.top .bar{pointer-events:auto;max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:56px;padding:0 8px 0 22px;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--bg2) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 18px 40px -24px #000;transition:border-color .3s,background .3s}
+.top.scrolled .bar{border-color:#3a3a3a;background:color-mix(in srgb,var(--bg2) 88%,transparent)}
+.logo{font:800 18px/1 "Archivo",sans-serif;text-decoration:none;letter-spacing:.01em}
 .logo sup{font:400 10px/1 "IBM Plex Mono",monospace;color:var(--mute);margin-left:2px}
-.top nav{display:flex;gap:26px;font-size:14px;color:var(--soft)}
-.top nav a{text-decoration:none}
-.top nav a:hover{color:var(--ink)}
-.top .box{justify-self:end;min-height:38px;padding:0 16px;font-size:12px}
-@media(max-width:820px){.top .wrap{grid-template-columns:1fr auto}.top nav{display:none}}
+.top nav{display:flex;gap:4px;font-size:14px;color:var(--soft)}
+.top nav a{text-decoration:none;padding:9px 14px;border-radius:99px;transition:background .2s,color .2s}
+.top nav a:hover{color:var(--ink);background:#ffffff10}
+.top .box{justify-self:end;min-height:40px;padding:0 18px;font-size:12px;background:var(--ink);color:#0c0c0c}
+.top .box:hover{background:none;color:var(--ink)}
+@media(max-width:820px){.top .bar{grid-template-columns:1fr auto;padding-left:18px}.top nav{display:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);padding-block:clamp(36px,6vw,88px) clamp(28px,4vw,56px);align-items:stretch}
@@ -185,8 +187,8 @@ footer nav a:hover{color:var(--ink)}
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
+<header class="top" id="topbar">
+  <div class="bar">
     <a class="logo" href="#top">REVILO<sup>®</sup></a>
     <nav aria-label="Sections"><a href="#problem">Why</a><a href="#offers">Services</a><a href="#work">Work</a><a href="#about">About</a></nav>
     <a class="box" href="https://cal.com/revilo/consultation">Book a call</a>
@@ -349,6 +351,7 @@ footer nav a:hover{color:var(--ink)}
 
 <script>
 (function(){
+  var tb=document.getElementById('topbar');addEventListener('scroll',function(){tb.classList.toggle('scrolled',scrollY>40)},{passive:true});
   var prompt="build a notification settings page";
   var pt=document.getElementById('ptext'),out=document.getElementById('out'),fl=document.getElementById('flags'),sc=document.getElementById('sc');
   var bOff=document.getElementById('bOff'),bOn=document.getElementById('bOn');
