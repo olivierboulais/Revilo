@@ -63,43 +63,43 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 .hero .ctas{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-self:end}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero .sub{grid-template-columns:1fr}.hero .ctas{justify-self:start}}
 
-/* live demo: prompt -> output, without / with Revilo */
-.demo{border:1px solid var(--rule);border-radius:28px;background:var(--bg2);padding:18px;display:grid;gap:14px;align-content:start}
-.demo .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:99px;padding:3px}
-.seg button{min-height:32px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--soft);font:400 13px/1 "Inter",sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#0c0c0c}
-.prompt{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:12px}
+/* hero graphic: one prompt, two results side by side in time */
+.demo{border:1px solid var(--rule);border-radius:28px;background:var(--bg2);padding:18px;display:grid;gap:12px;align-content:start;align-self:center}
+.prompt{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prompt .who{color:var(--mute)}
 .prompt span{color:var(--ink)}
 .prompt .caret{display:inline-block;width:7px;height:14px;background:var(--lime);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.out{position:relative;border-radius:18px;padding:18px;min-height:0;display:grid;gap:12px;align-content:start;transition:background .35s}
-.out .card{border-radius:12px;padding:14px;display:grid;gap:10px;transition:all .35s}
-.out .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
-.out .tog{width:36px;height:20px;border-radius:99px;position:relative;flex:none;transition:all .35s}
-.out .tog::after{content:"";position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff}
-.out .btn{justify-self:start;padding:9px 16px;font-size:13px;transition:all .35s}
-.out .ttl{font-size:18px;transition:all .35s}
-/* without: drift. Same dark frame, subtly wrong: default fonts, random blue, mixed radii */
-.out.off{background:#0c0c0c;color:var(--ink);border:1px solid var(--rule)}
-.out.off .ttl{font:600 19px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
-.out.off .card{background:#1b1d22;border:1px solid #30343c;border-radius:6px;padding:10px 14px}
-.out.off .row{font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#d4d7dd}
-.out.off .tog{background:#4f7cff}
-.out.off .btn{background:#4f7cff;color:#fff;border-radius:6px;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px}
-/* with: on system */
-.out.on{background:#0c0c0c;color:var(--ink);border:1px solid var(--rule)}
-.out.on .ttl{font:300 22px/1.1 "Space Grotesk",sans-serif}
-.out.on .card{background:#151515;border:1px solid var(--rule)}
-.out.on .tog{background:var(--lime)}
-.out.on .tog::after{background:#0c0c0c}
-.out.on .btn{background:var(--ink);color:#0c0c0c;border-radius:99px;font:500 12px/1 "Inter",sans-serif;text-transform:uppercase}
-.flags{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
-.flag{font:400 11px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:99px;border:1px solid}
-.flag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
-.flag.ok{color:var(--lime);border-color:color-mix(in srgb,var(--lime) 45%,transparent)}
-.score{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding-top:12px}
-.score b{font:300 44px/1 "IBM Plex Mono",monospace;transition:color .3s}
+.res{border-radius:18px;border:1px solid var(--rule);background:#0c0c0c;padding:14px;display:grid;gap:10px}
+.res .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;font:400 12px/1.3 "IBM Plex Mono",monospace;color:var(--mute)}
+.res .cap b{font-weight:400;display:inline-flex;align-items:center;gap:7px}
+.res .cap b::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.res.off .cap b{color:var(--bad)}
+.res.on .cap b{color:var(--lime)}
+.ui{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--rule);border-radius:12px;background:#151515}
+.ui .t{display:grid;gap:4px}
+.ui .t strong{font-weight:400}
+.ui .t small{font-size:12px;color:var(--mute)}
+.ui .act{display:flex;gap:10px;align-items:center}
+.ui .tog{width:36px;height:20px;border-radius:99px;position:relative;flex:none}
+.ui .tog::after{content:"";position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%}
+.ui .btn{padding:9px 14px;font-size:12px;white-space:nowrap}
+.off .ui{background:#1b1d22;border-color:#30343c;border-radius:6px}
+.off .ui .t strong{font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+.off .ui .t small{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.off .ui .tog{background:#4f7cff}.off .ui .tog::after{background:#fff}
+.off .ui .btn{background:#4f7cff;color:#fff;border-radius:6px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.on .ui .t strong{font:300 17px/1.2 "Space Grotesk",sans-serif}
+.on .ui .tog{background:var(--lime)}.on .ui .tog::after{background:#0c0c0c}
+.on .ui .btn{background:var(--ink);color:#0c0c0c;border-radius:99px;font:500 11px/1 "Inter",sans-serif;text-transform:uppercase}
+.notes{display:flex;flex-wrap:wrap;gap:6px}
+.notes span{font:400 11px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:99px;border:1px solid}
+.off .notes span{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.on .notes span{color:var(--lime);border-color:color-mix(in srgb,var(--lime) 40%,transparent)}
+.res{opacity:1;transform:none;transition:opacity .5s,transform .5s}
+.demo.pre .res{opacity:0;transform:translateY(8px)}
+.demo.pre .res.on{transition-delay:.35s}
+.demo .foot{font:400 12px/1.4 "Inter",sans-serif;color:var(--mute)}
 
 /* logos */
 .logos{display:flex;align-items:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:22px}
@@ -201,30 +201,24 @@ footer nav a:hover{color:var(--ink)}
     <span class="lbl">/ Design systems for the AI era</span>
     <h1 id="h1">AI writes your UI now. Make it use your system.</h1>
     <div class="sub">
-      <p>Your team builds with Claude Code, Cursor and v0. Revilo makes your tokens, components and docs readable by those tools, so what they generate comes out on-brand the first time.</p>
+      <p>Your team builds with AI now. Revilo makes your tokens, components and docs readable by AI agents, so what they generate comes out on-brand the first time.</p>
       <div class="ctas"><a class="box fill" href="https://cal.com/revilo/consultation">Book a free review</a><a class="txt" href="#offers">See services</a></div>
     </div>
   </div>
 
-  <div class="demo" aria-label="Example: the same prompt, without and with Revilo">
-    <div class="head">
-      <span class="lbl">/ Same prompt</span>
-      <div class="seg" role="group" aria-label="Compare">
-        <button type="button" id="bOff" aria-pressed="true">Without</button>
-        <button type="button" id="bOn" aria-pressed="false">With Revilo</button>
-      </div>
+  <div class="demo pre" id="demo" aria-label="The same request to an AI tool, without and with Revilo">
+    <p class="prompt"><span class="who">Your team asks AI:</span> <span id="ptext">"Add a notifications setting"</span><i class="caret" aria-hidden="true"></i></p>
+    <div class="res off">
+      <div class="cap"><b>Without Revilo</b><span>off-brand</span></div>
+      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong><small>Get a weekly summary</small></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
+      <div class="notes"><span>✕ made-up blue</span><span>✕ default font</span><span>✕ new duplicate toggle</span></div>
     </div>
-    <p class="prompt">&gt; <span id="ptext"></span><i class="caret" aria-hidden="true"></i></p>
-    <div class="out off" id="out">
-      <p class="ttl">Notifications</p>
-      <div class="card">
-        <div class="row"><span>Email updates</span><i class="tog" aria-hidden="true"></i></div>
-        <div class="row"><span>Push alerts</span><i class="tog" aria-hidden="true"></i></div>
-      </div>
-      <span class="btn">Save changes</span>
+    <div class="res on">
+      <div class="cap"><b>With Revilo</b><span>on-brand</span></div>
+      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong><small>Get a weekly summary</small></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
+      <div class="notes"><span>✓ your colours</span><span>✓ your type</span><span>✓ your Switch component</span></div>
     </div>
-    <div class="flags" id="flags" aria-live="polite"></div>
-    <div class="score"><span class="lbl">AI readiness</span><b id="sc" class="mono">41</b></div>
+    <p class="foot">Same request, same AI. The difference is whether it can read your design system.</p>
   </div>
 </section>
 
@@ -265,7 +259,7 @@ footer nav a:hover{color:var(--ink)}
       <h3>AI-Ready Sprint</h3>
       <p class="price">$8,000<small> from</small></p>
       <p>We fix what the review found and wire your system into your team's AI tools.</p>
-      <ul><li>Token and naming cleanup</li><li>Component docs AI can read</li><li>Rules and context files for Claude Code and Cursor</li><li>Design system MCP server</li></ul>
+      <ul><li>Token and naming cleanup</li><li>Component docs AI can read</li><li>Rules and context files your AI tools load</li><li>Design system MCP server</li></ul>
       <a class="box fill" href="https://cal.com/revilo/consultation">Book</a>
     </article>
     <article class="offer">
@@ -329,7 +323,7 @@ footer nav a:hover{color:var(--ink)}
 
 <section class="wrap sec faq" aria-labelledby="h2f">
   <div class="shead"><div><span class="lbl">/06 Questions</span><h2 id="h2f">Questions.</h2></div></div>
-  <details><summary>Which AI tools does this work with?</summary><p>Claude Code, Cursor, GitHub Copilot, v0 and any tool that reads project rules or connects through MCP. The setup is plain files in your repo, so nothing locks you in.</p></details>
+  <details><summary>Which AI tools does this work with?</summary><p>Any AI coding tool or agent that reads project rules or connects through MCP. The setup is plain files in your repo, so nothing locks you in, and it keeps working when you switch tools.</p></details>
   <details><summary>Do you need access to our code?</summary><p>Read access to the repo and Figma library for the scan. If code can't leave your network, the scanner runs inside your own cloud.</p></details>
   <details><summary>We don't have a design system yet.</summary><p>Then start with a Revilo Build or a sprint that creates one. It's faster to build it AI-ready from the start than to fix it later.</p></details>
   <details><summary>How fast can we start?</summary><p>Reviews usually start within a week. Book a call and we'll set a date.</p></details>
@@ -352,25 +346,8 @@ footer nav a:hover{color:var(--ink)}
 <script>
 (function(){
   var tb=document.getElementById('topbar');addEventListener('scroll',function(){tb.classList.toggle('scrolled',scrollY>40)},{passive:true});
-  var prompt="build a notification settings page";
-  var pt=document.getElementById('ptext'),out=document.getElementById('out'),fl=document.getElementById('flags'),sc=document.getElementById('sc');
-  var bOff=document.getElementById('bOff'),bOn=document.getElementById('bOn');
-  var BAD=["#4f7cff not a token","new <Toggle2>","system font ≠ type scale","radius 6 ≠ pill"];
-  var OK=["color.ink","<Switch>","type.display","radius.pill"];
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer,auto=true,mode='off';
-  function type(){var i=0;pt.textContent='';if(reduce){pt.textContent=prompt;return}
-    (function t(){if(i<=prompt.length){pt.textContent=prompt.slice(0,i++);setTimeout(t,34)}})()}
-  function count(to){if(reduce){sc.textContent=to;return}var from=+sc.textContent||0,s=null;
-    function f(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/700);sc.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-  function set(m){mode=m;var on=m==='on';
-    out.className='out '+(on?'on':'off');bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);
-    fl.innerHTML='';(on?OK:BAD).forEach(function(x,i){var s=document.createElement('span');s.className='flag '+(on?'ok':'bad');s.textContent=(on?'✓ ':'✕ ')+x;s.style.opacity=0;fl.appendChild(s);setTimeout(function(){s.style.transition='opacity .3s';s.style.opacity=1},reduce?0:120*i+150)});
-    sc.style.color=on?'var(--lime)':'var(--bad)';count(on?94:41);type()}
-  bOff.onclick=function(){auto=false;clearInterval(timer);set('off')};
-  bOn.onclick=function(){auto=false;clearInterval(timer);set('on')};
-  set('off');
-  if(!reduce)timer=setInterval(function(){if(auto)set(mode==='off'?'on':'off')},4200);
+  var d=document.getElementById('demo');
+  requestAnimationFrame(function(){setTimeout(function(){d.classList.remove('pre')},250)});
 })();
 </script>
 </body>
