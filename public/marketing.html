@@ -52,7 +52,8 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 .top nav a:hover{color:var(--ink);background:#ffffff10}
 .top .box{justify-self:end;min-height:40px;padding:0 18px;font-size:12px;background:var(--ink);color:#0c0c0c}
 .top .box:hover{background:none;color:var(--ink)}
-@media(max-width:820px){.top .bar{grid-template-columns:1fr auto;padding-left:18px}.top nav{display:none}}
+@media(max-width:820px){.top .bar{grid-template-columns:1fr auto;padding-left:18px;background:color-mix(in srgb,var(--bg2) 94%,transparent)}.top nav{display:none}}
+@media(max-width:900px){.demo{min-height:0!important}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);padding-block:clamp(36px,6vw,88px) clamp(28px,4vw,56px);align-items:stretch}
@@ -64,7 +65,11 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero .sub{grid-template-columns:1fr}.hero .ctas{justify-self:start}}
 
 /* hero graphic: one prompt, two results side by side in time */
-.demo{border:1px solid var(--rule);border-radius:28px;background:var(--bg2);padding:18px;display:grid;gap:12px;align-content:start;align-self:center}
+.demo{border:1px solid var(--rule);border-radius:28px;background:var(--bg2);padding:clamp(18px,2.4vw,32px);display:grid;gap:10px;align-content:center;align-self:stretch;min-height:min(440px,70vh)}
+.demo .arrow{justify-self:center;font:300 22px/1 "IBM Plex Mono",monospace;color:var(--mute)}
+.res{border:0!important;background:none!important;padding:0!important}
+.ui{padding:clamp(14px,1.6vw,20px)!important}
+.ui .t strong{font-size:clamp(16px,1.4vw,19px)}
 .prompt{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .prompt .who{color:var(--mute)}
 .prompt span{color:var(--ink)}
@@ -206,19 +211,16 @@ footer nav a:hover{color:var(--ink)}
     </div>
   </div>
 
-  <div class="demo pre" id="demo" aria-label="The same request to an AI tool, without and with Revilo">
-    <p class="prompt"><span class="who">Your team asks AI:</span> <span id="ptext">"Add a notifications setting"</span><i class="caret" aria-hidden="true"></i></p>
+  <div class="demo pre" id="demo" aria-label="The same AI-generated settings row: off-brand without Revilo, on-brand with Revilo">
     <div class="res off">
-      <div class="cap"><b>Without Revilo</b><span>off-brand</span></div>
-      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong><small>Get a weekly summary</small></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
-      <div class="notes"><span>✕ made-up blue</span><span>✕ default font</span><span>✕ new duplicate toggle</span></div>
+      <div class="cap"><b>Without</b></div>
+      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
     </div>
+    <div class="arrow" aria-hidden="true">↓</div>
     <div class="res on">
-      <div class="cap"><b>With Revilo</b><span>on-brand</span></div>
-      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong><small>Get a weekly summary</small></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
-      <div class="notes"><span>✓ your colours</span><span>✓ your type</span><span>✓ your Switch component</span></div>
+      <div class="cap"><b>With Revilo</b></div>
+      <div class="ui" aria-hidden="true"><div class="t"><strong>Email updates</strong></div><div class="act"><i class="tog"></i><span class="btn">Save</span></div></div>
     </div>
-    <p class="foot">Same request, same AI. The difference is whether it can read your design system.</p>
   </div>
 </section>
 
