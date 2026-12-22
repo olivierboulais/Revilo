@@ -125,6 +125,22 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 .grid3 p{color:var(--soft);font-size:15px;max-width:30em}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}.grid3 article{padding:24px 0}.grid3 article+article{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
 
+/* why-card graphics: tiny, near-wordless */
+.viz{height:150px;border:1px solid var(--rule);border-radius:18px;background:var(--bg2);display:flex;align-items:center;justify-content:center;gap:12px;padding:18px;margin-bottom:6px;overflow:hidden}
+.sw{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff22;flex:none}
+.sw.x{position:relative;outline:1.5px dashed var(--bad);outline-offset:6px}
+.sw.x::after{content:"✕";position:absolute;top:-22px;right:-20px;font:400 12px/1 "IBM Plex Mono",monospace;color:var(--bad)}
+.dups{display:grid;gap:8px;justify-items:center}
+.dups span{display:block;width:118px;height:30px}
+.dups .a{background:var(--ink);border-radius:99px}
+.dups .b{background:#e9e9e6;border-radius:8px;width:112px}
+.dups .c{background:#dcdcd8;border-radius:3px;width:124px;height:28px}
+.dups .c,.dups .b{outline:1.5px dashed color-mix(in srgb,var(--bad) 70%,transparent);outline-offset:3px}
+.names{display:grid;grid-template-columns:auto auto;align-items:center;gap:6px 18px}
+.names i{grid-row:1/4;grid-column:2;width:44px;height:44px;border-radius:50%;background:var(--lime)}
+.names code{font:400 12px/1 "IBM Plex Mono",monospace;padding:7px 10px;border-radius:99px;border:1px solid var(--rule);color:var(--soft);justify-self:end}
+.names code+code{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+
 /* offers */
 .offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .offer{border:1px solid var(--rule);border-radius:24px;padding:24px;display:grid;gap:18px;align-content:start;background:var(--bg)}
@@ -236,9 +252,9 @@ footer nav a:hover{color:var(--ink)}
     <p>Coding tools guess when your design system isn't written down in a way they can read. Every guess becomes drift your team cleans up later.</p>
   </div>
   <div class="grid3">
-    <article><span class="lbl">/ Tokens</span><h3>Invented colours</h3><p>Hex values and spacing pulled from nowhere instead of your tokens.</p></article>
-    <article><span class="lbl">/ Components</span><h3>Duplicate components</h3><p>A new button for every screen, because the model couldn't find yours.</p></article>
-    <article><span class="lbl">/ Naming</span><h3>Drifting names</h3><p>Figma says one thing, code says another, and the AI picks a third.</p></article>
+    <article><div class="viz" aria-hidden="true"><i class="sw" style="background:#f4f4f2"></i><i class="sw" style="background:#0c0c0c"></i><i class="sw" style="background:#d9fa72"></i><i class="sw x" style="background:#4f7cff"></i><i class="sw" style="background:#8a8a8a"></i></div><span class="lbl">/ Tokens</span><h3>Invented colours</h3><p>Hex values and spacing pulled from nowhere instead of your tokens.</p></article>
+    <article><div class="viz" aria-hidden="true"><div class="dups"><span class="a"></span><span class="b"></span><span class="c"></span></div></div><span class="lbl">/ Components</span><h3>Duplicate components</h3><p>A new button for every screen, because the model couldn't find yours.</p></article>
+    <article><div class="viz" aria-hidden="true"><div class="names"><code>color.accent</code><code>brand-lime</code><code>green-300</code><i></i></div></div><span class="lbl">/ Naming</span><h3>Drifting names</h3><p>Design says one thing, code says another, and the AI picks a third.</p></article>
   </div>
 </section>
 
