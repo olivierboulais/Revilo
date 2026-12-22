@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Revilo — Custom apps and internal tools for your business</title>
-<meta name="description" content="Revilo designs and builds the software your business runs on: internal tools, iOS apps, web apps and SaaS. No upfront cost, one monthly fee, maintained for you.">
+<title>Revilo — Custom software and apps for your business</title>
+<meta name="description" content="Software made for your business, not the other way around. Revilo designs and builds custom internal tools, iOS apps and web apps with AI. No upfront cost, one monthly fee. Un logiciel fait pour votre entreprise, pas l’inverse.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Revilo — Custom apps and internal tools for your business">
 <meta property="og:description" content="Internal tools, iOS apps, web apps and SaaS. Designed, built and maintained for one monthly fee.">
@@ -46,9 +46,16 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 .top nav{display:flex;gap:4px;font-size:14px;color:var(--soft)}
 .top nav a{text-decoration:none;padding:9px 14px;border-radius:99px;transition:background .2s,color .2s}
 .top nav a:hover{color:var(--ink);background:#ffffff10}
-.top .box{justify-self:end;min-height:40px;padding:0 18px;font-size:12px;background:var(--ink);color:#0c0c0c}
+.top .box{min-height:40px;padding:0 18px;font-size:12px;background:var(--ink);color:#0c0c0c}
 .top .box:hover{background:none;color:var(--ink)}
 @media(max-width:820px){.top .bar{grid-template-columns:1fr auto;padding-left:18px;background:color-mix(in srgb,var(--bg2) 94%,transparent)}.top nav{display:none}}
+
+
+/* language toggle */
+.right{justify-self:end;display:flex;align-items:center;gap:6px}
+.lang{display:inline-flex;border:1px solid var(--rule);border-radius:99px;padding:3px}
+.lang button{min-height:34px;min-width:40px;padding:0 10px;border:0;border-radius:99px;background:none;color:var(--soft);font:500 12px/1 "IBM Plex Mono",monospace;cursor:pointer}
+.lang button[aria-pressed=true]{background:#ffffff18;color:var(--ink)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);padding-block:clamp(36px,6vw,88px) clamp(28px,4vw,56px);align-items:stretch}
@@ -84,7 +91,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.02
 
 /* logos */
 .logos{display:flex;align-items:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:22px}
-.logos span:not(.lbl){font:500 clamp(16px,1.6vw,20px)/1 "Space Grotesk",sans-serif;color:var(--soft)}
+.logos > span:not(.lbl){font:500 clamp(16px,1.6vw,20px)/1 "Space Grotesk",sans-serif;color:var(--soft)}
 
 /* section heads */
 .sec{padding-block:clamp(56px,8vw,112px) 0}
@@ -183,19 +190,22 @@ footer nav a:hover{color:var(--ink)}
 <header class="top" id="topbar">
   <div class="bar">
     <a class="logo" href="#top">REVILO<sup>®</sup></a>
-    <nav aria-label="Sections"><a href="#build">What we build</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#about">About</a></nav>
-    <a class="box" href="mailto:ob@olivierboulais.ca">Get in touch</a>
+    <nav aria-label="Sections"><a href="#build"><span data-i="nav1">What we build</span></a><a href="#how"><span data-i="nav2">How it works</span></a><a href="#work"><span data-i="nav3">Work</span></a><a href="#about"><span data-i="nav4">About</span></a></nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language / Langue"><button type="button" id="lFR" aria-pressed="false" lang="fr">FR</button><button type="button" id="lEN" aria-pressed="true" lang="en">EN</button></div>
+      <a class="box" href="mailto:ob@olivierboulais.ca"><span data-i="navcta">Get in touch</span></a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 <section class="wrap hero" aria-labelledby="h1">
   <div class="left">
-    <span class="lbl">/ Custom software for businesses</span>
-    <h1 id="h1">Custom apps, built for your business.</h1>
+    <span class="lbl"><span data-i="hlbl">/ Custom software for businesses</span></span>
+    <h1 id="h1"><span data-i="h1">Software made for your business. Not the other way around.</span></h1>
     <div class="sub">
-      <p>Internal tools, iOS apps and web apps, designed and built in weeks. No upfront cost, just one monthly fee.</p>
-      <div class="ctas"><a class="box fill" href="mailto:ob@olivierboulais.ca">Get in touch</a><a class="txt" href="#build">See what we build</a></div>
+      <p><span data-i="hsub">Off-the-shelf software makes you adapt to it. With AI, custom software is finally affordable: internal tools, iOS apps and web apps built around how you actually work. No upfront cost, one monthly fee.</span></p>
+      <div class="ctas"><a class="box fill" href="mailto:ob@olivierboulais.ca"><span data-i="hcta">Get in touch</span></a><a class="txt" href="#build"><span data-i="hcta2">See what we build</span></a></div>
     </div>
   </div>
   <div class="demo" aria-label="Illustration of a custom dashboard and a matching phone app">
@@ -211,94 +221,94 @@ footer nav a:hover{color:var(--ink)}
 </section>
 
 <div class="wrap">
-  <div class="logos" aria-label="Product design for">
-    <span class="lbl">/ Product design for</span><span>lululemon</span><span>Boyd</span><span>On Location</span><span>Xenith</span>
+  <div class="logos">
+    <span class="lbl"><span data-i="logos">/ Product design for</span></span><span>lululemon</span><span>Boyd</span><span>On Location</span><span>Xenith</span>
   </div>
 </div>
 
 <section class="wrap sec" id="build" aria-labelledby="h2a">
   <div class="shead">
-    <div><span class="lbl">/01 What we build</span><h2 id="h2a">If it runs on a spreadsheet, it can be an app.</h2></div>
-    <p>Every business has a process held together by spreadsheets, emails and copy-paste. Revilo turns it into software your team actually likes using.</p>
+    <div><span class="lbl"><span data-i="s1l">/01 What we build</span></span><h2 id="h2a"><span data-i="s1h">Your business is unique. Your software should be too.</span></h2></div>
+    <p><span data-i="s1p">Most companies run on software built for everyone, so it fits no one perfectly. Revilo builds tools around your exact processes, products and team.</span></p>
   </div>
   <div class="grid4">
-    <article><span class="lbl">/ Operations</span><h3>Internal tools</h3><p>Job trackers, quoting, inventory, scheduling and dashboards built around how you work.</p><div class="viz" aria-hidden="true"><div class="v-table"><i></i><i></i><i></i><i></i><i></i></div></div></article>
-    <article><span class="lbl">/ Mobile</span><h3>iOS apps for your team</h3><p>Apps for staff in the field or on the floor, from checklists to photo reports.</p><div class="viz" aria-hidden="true"><div class="v-phone"><b></b></div><div class="v-phone"><b></b></div></div></article>
-    <article><span class="lbl">/ Customers</span><h3>Web apps and portals</h3><p>Booking, client portals and order forms your customers use directly.</p><div class="viz" aria-hidden="true"><div class="v-browser"></div></div></article>
-    <article><span class="lbl">/ Products</span><h3>SaaS</h3><p>Turn your idea or your internal tool into a product you sell to others.</p><div class="viz" aria-hidden="true"><div class="v-tiers"><i></i><i></i><i></i></div></div></article>
+    <article><span class="lbl"><span data-i="c1l">/ Operations</span></span><h3><span data-i="c1h">Internal tools</span></h3><p><span data-i="c1p">Job trackers, quoting, inventory, scheduling and dashboards built around how you work.</span></p><div class="viz" aria-hidden="true"><div class="v-table"><i></i><i></i><i></i><i></i><i></i></div></div></article>
+    <article><span class="lbl"><span data-i="c2l">/ Mobile</span></span><h3><span data-i="c2h">iOS apps for your team</span></h3><p><span data-i="c2p">Apps for staff in the field or on the floor, from checklists to photo reports.</span></p><div class="viz" aria-hidden="true"><div class="v-phone"><b></b></div><div class="v-phone"><b></b></div></div></article>
+    <article><span class="lbl"><span data-i="c3l">/ Customers</span></span><h3><span data-i="c3h">Web apps and portals</span></h3><p><span data-i="c3p">Booking, client portals and order forms your customers use directly.</span></p><div class="viz" aria-hidden="true"><div class="v-browser"></div></div></article>
+    <article><span class="lbl"><span data-i="c4l">/ Products</span></span><h3>SaaS</h3><p><span data-i="c4p">Turn your idea or your internal tool into a product you sell to others.</span></p><div class="viz" aria-hidden="true"><div class="v-tiers"><i></i><i></i><i></i></div></div></article>
   </div>
 </section>
 
 <section class="wrap sec" id="how" aria-labelledby="h2b">
   <div class="shead">
-    <div><span class="lbl">/02 How it works</span><h2 id="h2b">From first call to working app.</h2></div>
-    <p>Designed with a product designer's eye and built fast with AI, so you get something good, quickly.</p>
+    <div><span class="lbl"><span data-i="s2l">/02 How it works</span></span><h2 id="h2b"><span data-i="s2h">From first call to working app.</span></h2></div>
+    <p><span data-i="s2p">Designed with a product designer’s eye and built fast with AI, so you get something good, quickly.</span></p>
   </div>
   <ol class="steps">
-    <li><b>01</b><h3>Call</h3><p>We find the process that slows your business down and decide what to build first.</p></li>
-    <li><b>02</b><h3>Build</h3><p>A first working version in about two weeks, shaped with your feedback.</p></li>
-    <li><b>03</b><h3>Run</h3><p>Revilo hosts it, maintains it and keeps improving it every month.</p></li>
+    <li><b>01</b><h3><span data-i="st1h">Call</span></h3><p><span data-i="st1p">We find the process that slows your business down and decide what to build first.</span></p></li>
+    <li><b>02</b><h3><span data-i="st2h">Build</span></h3><p><span data-i="st2p">A first working version in about two weeks, shaped with your feedback.</span></p></li>
+    <li><b>03</b><h3><span data-i="st3h">Run</span></h3><p><span data-i="st3p">Revilo hosts it, maintains it and keeps improving it every month.</span></p></li>
   </ol>
 </section>
 
 <section class="wrap sec" aria-labelledby="h2c">
   <div class="band">
-    <div><span class="lbl">/03 Pricing</span><h2 id="h2c">No upfront cost. One monthly fee.</h2></div>
+    <div><span class="lbl"><span data-i="s3l">/03 Pricing</span></span><h2 id="h2c"><span data-i="s3h">No upfront cost. One monthly fee.</span></h2></div>
     <ul>
-      <li>Design and build included</li>
-      <li>Hosting, updates and fixes included</li>
-      <li>New features as your business changes</li>
-      <li>Simple terms, agreed before we start</li>
+      <li><span data-i="p1">Design and build included</span></li>
+      <li><span data-i="p2">Hosting, updates and fixes included</span></li>
+      <li><span data-i="p3">New features as your business changes</span></li>
+      <li><span data-i="p4">Simple terms, agreed before we start</span></li>
     </ul>
   </div>
 </section>
 
 <section class="wrap sec" id="work" aria-labelledby="h2d">
   <div class="shead">
-    <div><span class="lbl">/04 Work</span><h2 id="h2d">Designed and built in one week.</h2></div>
-    <p>An example of the speed and finish you can expect.</p>
+    <div><span class="lbl"><span data-i="s4l">/04 Work</span></span><h2 id="h2d"><span data-i="s4h">Designed and built in one week.</span></h2></div>
+    <p><span data-i="s4p">An example of the speed and finish you can expect.</span></p>
   </div>
   <div class="case">
-    <div class="shot"><img src="assets/rep-case.jpg" alt="REP app counting pull-ups on a workout video" loading="lazy"><span class="n">12<i>PULL-UPS</i></span></div>
+    <div class="shot"><img src="assets/rep-case.jpg" alt="REP" loading="lazy"><span class="n">12<i><span data-i="pull">PULL-UPS</span></i></span></div>
     <div>
-      <span class="lbl">/ Case study · REP for iPhone</span>
-      <h3>A workout video app that counts every rep.</h3>
-      <p>REP finds each rep in a video and adds the count and graphics, ready to post or send as a challenge. Product design, iOS app, rep detection, subscriptions, test builds and the website, all by Revilo.</p>
+      <span class="lbl"><span data-i="cal">/ Case study · REP for iPhone</span></span>
+      <h3><span data-i="cah">A workout video app that counts every rep.</span></h3>
+      <p><span data-i="cap">REP finds each rep in a video and adds the count and graphics, ready to post or send as a challenge. Product design, iOS app, rep detection, subscriptions, test builds and the website, all by Revilo.</span></p>
       <div class="facts">
-        <div><b>1</b><span class="lbl">week to first build</span></div>
-        <div><b>31</b><span class="lbl">built-in challenges</span></div>
-        <div><b>iOS</b><span class="lbl">native app</span></div>
+        <div><b>1</b><span class="lbl"><span data-i="f1">week to first build</span></span></div>
+        <div><b>31</b><span class="lbl"><span data-i="f2">built-in challenges</span></span></div>
+        <div><b>iOS</b><span class="lbl"><span data-i="f3">native app</span></span></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="wrap sec" id="about" aria-labelledby="h2e">
-  <div class="shead"><div><span class="lbl">/05 About</span><h2 id="h2e">Product design and engineering, together.</h2></div></div>
+  <div class="shead"><div><span class="lbl"><span data-i="s5l">/05 About</span></span><h2 id="h2e"><span data-i="s5h">Product design and engineering, together.</span></h2></div></div>
   <div class="about">
     <span class="lbl">/ Revilo</span>
-    <p><strong>13 years of product design</strong> across retail, sports, media and tech, including design systems for brands like lululemon. Revilo designs and builds software end to end with AI, so businesses get the quality of a product team without hiring one.</p>
+    <p><span data-i="s5p"><strong>13 years of product design</strong> across retail, sports, media and tech, including design systems for brands like lululemon. Revilo designs and builds software end to end with AI, so businesses get the quality of a product team without hiring one.</span></p>
   </div>
 </section>
 
 <section class="wrap sec faq" aria-labelledby="h2f">
-  <div class="shead"><div><span class="lbl">/06 Questions</span><h2 id="h2f">Questions.</h2></div></div>
-  <details><summary>What kind of businesses do you work with?</summary><p>Any business with a process that lives in spreadsheets, emails or paper. If your team does the same manual task every week, it's worth a call.</p></details>
-  <details><summary>What does it cost?</summary><p>There's no upfront cost. You pay one monthly fee that depends on what we build. We agree on it, and the terms, on the first call.</p></details>
-  <details><summary>How fast can I have something?</summary><p>Most first versions are ready in about two weeks.</p></details>
+  <div class="shead"><div><span class="lbl"><span data-i="s6l">/06 Questions</span></span><h2 id="h2f">Questions.</h2></div></div>
+  <details><summary><span data-i="q1">What kind of businesses do you work with?</span></summary><p><span data-i="a1">Any business with a process that lives in spreadsheets, emails or paper. If your team does the same manual task every week, it’s worth a call.</span></p></details>
+  <details><summary><span data-i="q2">What does it cost?</span></summary><p><span data-i="a2">There’s no upfront cost. You pay one monthly fee that depends on what we build. We agree on it, and the terms, on the first call.</span></p></details>
+  <details><summary><span data-i="q3">How fast can I have something?</span></summary><p><span data-i="a3">Most first versions are ready in about two weeks.</span></p></details>
 </section>
 
 <section class="wrap cta" aria-labelledby="h2g">
-  <span class="lbl">/ Start</span>
-  <h2 id="h2g">Tell us what's slowing your business down.</h2>
-  <div class="row"><a class="box fill" href="mailto:ob@olivierboulais.ca">Get in touch</a><a class="mail" href="mailto:ob@olivierboulais.ca">ob@olivierboulais.ca</a></div>
+  <span class="lbl"><span data-i="ctl">/ Start</span></span>
+  <h2 id="h2g"><span data-i="cth">Tell us what’s slowing your business down.</span></h2>
+  <div class="row"><a class="box fill" href="mailto:ob@olivierboulais.ca"><span data-i="ctb">Get in touch</span></a><a class="mail" href="mailto:ob@olivierboulais.ca">ob@olivierboulais.ca</a></div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span class="lbl">© 2026 Revilo</span>
-    <nav aria-label="Footer"><a href="#build">What we build</a><a href="#how">How it works</a><a href="#work">Work</a><a href="mailto:ob@olivierboulais.ca">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#build"><span data-i="ft1">What we build</span></a><a href="#how"><span data-i="ft2">How it works</span></a><a href="#work"><span data-i="ft3">Work</span></a><a href="mailto:ob@olivierboulais.ca"><span data-i="ft4">Contact</span></a></nav>
   </div>
 </footer>
 
@@ -306,6 +316,21 @@ footer nav a:hover{color:var(--ink)}
 {
   const tb=document.getElementById('topbar');
   addEventListener('scroll',()=>tb.classList.toggle('scrolled',scrollY>40),{passive:true});
+  const FR={"nav1": "Ce qu’on construit", "nav2": "Comment ça marche", "nav3": "Réalisations", "nav4": "À propos", "navcta": "Nous joindre", "hlbl": "/ Logiciels sur mesure pour entreprises", "h1": "Un logiciel fait pour votre entreprise. Pas l’inverse.", "hsub": "Les logiciels tout faits vous obligent à vous adapter. Avec l’IA, le sur mesure devient enfin abordable : outils internes, applications iOS et applications web conçus selon votre façon de travailler. Aucuns frais de départ, un seul abonnement mensuel.", "hcta": "Nous écrire", "hcta2": "Voir ce qu’on construit", "logos": "/ Design de produit pour", "s1l": "/01 Ce qu’on construit", "s1h": "Votre entreprise est unique. Votre logiciel devrait l’être aussi.", "s1p": "La plupart des entreprises utilisent des logiciels faits pour tout le monde, donc parfaits pour personne. Revilo crée des outils adaptés à vos processus, à vos produits et à votre équipe.", "c1l": "/ Opérations", "c1h": "Outils internes", "c1p": "Suivi de projets, soumissions, inventaire, horaires et tableaux de bord adaptés à votre façon de travailler.", "c2l": "/ Mobile", "c2h": "Applications iOS pour votre équipe", "c2p": "Des applications pour le personnel sur le terrain ou en magasin, des listes de vérification aux rapports photo.", "c3l": "/ Clients", "c3h": "Applications web et portails", "c3p": "Réservations, portails clients et bons de commande que vos clients utilisent directement.", "c4l": "/ Produits", "c4p": "Transformez votre idée ou votre outil interne en produit à vendre à d’autres.", "s2l": "/02 Comment ça marche", "s2h": "Du premier appel à l’application qui fonctionne.", "s2p": "Conçu avec l’œil d’un designer de produit et développé rapidement avec l’IA : du travail soigné, vite.", "st1h": "Appel", "st1p": "On repère le processus qui ralentit votre entreprise et on décide quoi construire en premier.", "st2h": "Construction", "st2p": "Une première version fonctionnelle en environ deux semaines, ajustée selon vos commentaires.", "st3h": "Suivi", "st3p": "Revilo l’héberge, l’entretient et l’améliore chaque mois.", "s3l": "/03 Tarifs", "s3h": "Aucuns frais de départ. Un abonnement mensuel.", "p1": "Conception et développement inclus", "p2": "Hébergement, mises à jour et correctifs inclus", "p3": "Nouvelles fonctionnalités selon l’évolution de votre entreprise", "p4": "Des conditions simples, convenues avant de commencer", "s4l": "/04 Réalisations", "s4h": "Conçu et développé en une semaine.", "s4p": "Un exemple de la rapidité et de la finition auxquelles vous attendre.", "pull": "TRACTIONS", "cal": "/ Étude de cas · REP pour iPhone", "cah": "Une application vidéo d’entraînement qui compte chaque répétition.", "cap": "REP repère chaque répétition dans une vidéo et ajoute le compte et les graphiques, prêts à publier ou à envoyer comme défi. Design de produit, application iOS, détection des répétitions, abonnements, versions de test et site web, entièrement par Revilo.", "f1": "semaine jusqu’à la 1re version", "f2": "défis intégrés", "f3": "application native", "s5l": "/05 À propos", "s5h": "Design de produit et développement, ensemble.", "s5p": "<strong>13 ans de design de produit</strong> dans le commerce de détail, le sport, les médias et la technologie, dont des systèmes de design pour des marques comme lululemon. Revilo conçoit et développe des logiciels de A à Z avec l’IA, pour que les entreprises aient la qualité d’une équipe produit sans avoir à en embaucher une.", "s6l": "/06 Questions", "q1": "Avec quels types d’entreprises travaillez-vous?", "a1": "Toute entreprise dont un processus vit dans des chiffriers, des courriels ou sur papier. Si votre équipe refait la même tâche à la main chaque semaine, ça vaut un appel.", "q2": "Combien ça coûte?", "a2": "Il n’y a aucuns frais de départ. Vous payez un abonnement mensuel qui dépend de ce qu’on construit. On convient du montant et des conditions au premier appel.", "q3": "En combien de temps puis-je avoir quelque chose?", "a3": "La plupart des premières versions sont prêtes en environ deux semaines.", "ctl": "/ Commencer", "cth": "Dites-nous ce qui ralentit votre entreprise.", "ctb": "Nous écrire", "ft1": "Ce qu’on construit", "ft2": "Comment ça marche", "ft3": "Réalisations", "ft4": "Nous joindre", "_title": "Revilo — Logiciels et applications sur mesure pour votre entreprise"};
+  const els=[...document.querySelectorAll('[data-i]')];
+  const EN={};els.forEach(e=>EN[e.dataset.i]=e.innerHTML);EN._title=document.title;
+  const bFR=document.getElementById('lFR'),bEN=document.getElementById('lEN');
+  function set(l){
+    const d=l==='fr'?FR:EN;
+    els.forEach(e=>{const v=d[e.dataset.i];if(v!=null)e.innerHTML=v});
+    document.title=d._title;document.documentElement.lang=l;
+    bFR.setAttribute('aria-pressed',l==='fr');bEN.setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('revilo-lang',l)}catch(e){}
+  }
+  bFR.onclick=()=>set('fr');bEN.onclick=()=>set('en');
+  let l=null;try{l=localStorage.getItem('revilo-lang')}catch(e){}
+  if(!l)l=/^en\b/i.test(navigator.language||'')?'en':'fr';
+  set(l);
 }
 </script>
 </body>
